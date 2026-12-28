@@ -244,10 +244,63 @@ const professionalStatusItems: SectionItem[] = [
 
 export function Projects() {
   const featuredProject = projects.find((project) => project.featured) ?? projects[0];
-  const remainingProjects = projects.filter((project) => project.id !== featuredProject.id);
+  const currentlyBuildingProject = projects.find(
+    (project) => project.id === 'fuel-station-explorer',
+  );
+  const remainingProjects = projects.filter(
+    (project) =>
+      project.id !== featuredProject.id &&
+      project.id !== currentlyBuildingProject?.id,
+  );
 
   return (
     <section className="mb-10 sm:mb-12">
+      {currentlyBuildingProject && (
+        <section
+          aria-labelledby="currently-building-title"
+          className="mb-8 overflow-hidden rounded-2xl border border-sky-200 bg-gradient-to-br from-slate-950 via-slate-900 to-sky-950 p-5 text-white shadow-lg sm:mb-10 sm:p-7"
+        >
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-300">
+            Currently building
+          </p>
+          <div className="mt-2 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-3xl">
+              <h2
+                id="currently-building-title"
+                className="text-2xl font-bold sm:text-3xl"
+              >
+                {currentlyBuildingProject.title}
+              </h2>
+              <p className="mt-3 text-sm leading-6 text-slate-200 sm:text-base sm:leading-7">
+                Turning fragmented fuel-station data into a trustworthy, regularly
+                refreshed map and API with a multi-source data-quality pipeline.
+              </p>
+              <p className="mt-3 text-xs font-medium text-sky-200 sm:text-sm">
+                Python · FastAPI · Dash · Data quality
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-wrap gap-3">
+              {currentlyBuildingProject.url && (
+                <a
+                  href={currentlyBuildingProject.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={buttonStyles.darkExternal}
+                >
+                  Explore the live app
+                  <ExternalLink className="h-4 w-4" />
+                </a>
+              )}
+              <Link
+                to={`/projects/${currentlyBuildingProject.id}`}
+                className="inline-flex items-center justify-center rounded-full border border-white/25 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+              >
+                Project details
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
       <h2 className="mb-5 text-3xl font-bold sm:mb-6">Featured Projects</h2>
       <div className="space-y-6">
         <ProjectSnapshotCard project={featuredProject} featured />
